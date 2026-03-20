@@ -25,6 +25,12 @@ Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 docker-compose up --build
 ```
 
+or 
+
+```bash
+docker compose up -d      
+```
+
 App is available at [http://localhost:3000](http://localhost:3000).
 
 To stop:
@@ -109,12 +115,27 @@ All list data (challenge cards, governance tabs, footer links, company logos, te
 
 ---
 
+## Assumptions
+
+These are design decisions made where the reference was ambiguous or assets were not provided:
+
+- **Company logos** — not supplied in the design assets. Logos were sourced online and edited in Photopea to match the style and background of the design reference.
+- **Video section** — the Intro section shows a video thumbnail with a play button but no video URL was provided. The play button is implemented as an accessible interactive element (keyboard + click) ready to be wired to a modal or video player.
+- **"Book a Demo" CTA** — appears in multiple sections but has no form, modal, or destination URL in scope. Rendered as a styled button placeholder.
+- **Nav link destinations** — Product, Solution, Resources, Sign In, and Sign Up were shown in the header but had no corresponding pages in the design. Implemented as real routes with on-brand `<ComingSoon>` placeholder pages rather than dead `href="#"` links.
+- **Testimonial content** — customer names, companies, and quotes appear to be representative/placeholder copy in the design. Kept as-is with Unsplash images for visual fidelity.
+- **Color values and gradient stops** — exact hex values and gradient parameters were inferred by visually matching the design reference, as no design tokens or Figma file were provided.
+- **Typography** — Inter (Google Fonts) was inferred as the typeface from the design; no font specification was provided.
+
+---
+
 ## Tradeoffs
 
 - **No animations library** — all motion (carousel, spotlights, pulse) is implemented in CSS to avoid bundle weight. A library like Framer Motion would add ~50 KB for diminishing returns on a static page.
 - **Placeholder pages** — nav links (`/product`, `/solution`, `/resources`, `/sign-in`, `/sign-up`) are real routes that render a `<ComingSoon>` page. Footer sub-links remain `href="#"` until those sections are built out.
 - **Testimonial images from Unsplash** — used for layout fidelity; real customer images would replace these.
 - **No i18n** — out of scope for this assignment.
+- **No test suite** — not required by the challenge. Next step would be Vitest + Testing Library for components and Playwright for end-to-end flows.
 
 ---
 
