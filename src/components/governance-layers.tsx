@@ -122,16 +122,16 @@ export function GovernanceLayers() {
         {/* Tabs and Content */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-24">
           {/* Tab List */}
-          <div className="space-y-2">
+          <div className="flex lg:flex-col overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 gap-2 scrollbar-none">
             {governanceTabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-all flex items-center gap-3 ${
+                className={`flex-shrink-0 lg:w-full text-left px-4 py-3 rounded-lg transition-all flex items-center gap-3 whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'text-[#22d3ee] border-l-2 border-[#22d3ee] bg-[#22d3ee]/5'
-                    : 'text-muted-foreground hover:text-foreground border-l-2 border-transparent'
+                    ? 'text-[#22d3ee] border-b-2 lg:border-b-0 lg:border-l-2 border-[#22d3ee] bg-[#22d3ee]/5'
+                    : 'text-muted-foreground hover:text-foreground border-b-2 lg:border-b-0 lg:border-l-2 border-transparent'
                 }`}
               >
                 <tab.icon className="h-4 w-4" />
@@ -186,7 +186,7 @@ export function GovernanceLayers() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#22d3ee]/5 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="relative z-10 text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
               The Platform built for real-world AI operations
             </h2>
             <p className="text-slate-400 text-lg max-w-3xl mx-auto leading-relaxed">

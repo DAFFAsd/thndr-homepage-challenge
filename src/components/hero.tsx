@@ -33,13 +33,13 @@ export function Hero() {
 
       <div className="container relative z-10 mx-auto px-6 text-center">
         <h1 className="font-bold leading-tight mb-6 text-balance">
-          <span className="block text-4xl md:text-5xl lg:text-6xl bg-gradient-to-r from-[#a78bfa] via-[#5b8def] to-[#22d3ee] bg-clip-text text-transparent">
+          <span className="block text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-[#a78bfa] via-[#5b8def] to-[#22d3ee] bg-clip-text text-transparent">
             Automated AI governance.
           </span>
-          <span className="mt-2 block text-5xl md:text-6xl lg:text-7xl text-foreground">End-to-end.</span>
+          <span className="mt-2 block text-4xl md:text-6xl lg:text-7xl text-foreground">End-to-end.</span>
         </h1>
 
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+        <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
           Fast. Flexible. Trusted. Built for regulated AI organizations
         </p>
 
@@ -51,7 +51,7 @@ export function Hero() {
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
 
-        <div className="mt-24">
+        <div className="mt-16 md:mt-24">
           <p className="text-sm text-muted-foreground/90 mb-8">Trusted by AI-Driven Teams</p>
           <div className="logo-carousel-mask">
             <div className="logo-carousel-track">

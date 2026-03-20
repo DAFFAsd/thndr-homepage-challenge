@@ -41,7 +41,7 @@ export function Services() {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
             {"We Don't Just "}
             <span className="text-[#f59e0b]">Provide Software.</span>
             <br />
