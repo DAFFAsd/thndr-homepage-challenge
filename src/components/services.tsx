@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Plug, Workflow, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Plug, Workflow, Shield } from 'lucide-react'
 
 const steps = [
   {
@@ -7,36 +7,42 @@ const steps = [
     title: 'Assess',
     description: 'We analyze your environment and governance needs.',
     icon: Plug,
-    color: 'text-[#5b8def]',
-    glowColor: 'bg-[#5b8def]/20',
-    chamberBg: 'bg-[#5b8def]/5',
+    color: 'text-[#8686ff]',
+    glowColor: 'bg-[#8686ff]/20',
+    chamberBg: 'bg-[#8686ff]/5',
+    borderColor: 'border-[#4c4cf4]',
+    iconBg: 'bg-[#1a1c4b]',
   },
   {
     number: '2.',
     title: 'Architect',
     description: 'We design governance aligned with your infrastructure.',
     icon: Workflow,
-    color: 'text-[#10b981]',
-    glowColor: 'bg-[#10b981]/20',
-    chamberBg: 'bg-[#10b981]/5',
+    color: 'text-[#14b8a6]',
+    glowColor: 'bg-[#14b8a6]/20',
+    chamberBg: 'bg-[#14b8a6]/5',
+    borderColor: 'border-[#0f766e]/60',
+    iconBg: 'bg-[#0b2b2b]',
   },
   {
     number: '3.',
     title: 'Deploy',
     description: 'We implement and deploy your governance platform.',
-    icon: ShieldCheck,
-    color: 'text-[#22d3ee]',
-    glowColor: 'bg-[#22d3ee]/20',
-    chamberBg: 'bg-[#22d3ee]/5',
+    icon: Shield,
+    color: 'text-[#38bdf8]',
+    glowColor: 'bg-[#38bdf8]/20',
+    chamberBg: 'bg-[#38bdf8]/5',
+    borderColor: 'border-[#0369a1]/60',
+    iconBg: 'bg-[#163548]',
   },
 ]
 
 export function Services() {
   return (
-    <section className="py-32 bg-[#0b1222] relative overflow-hidden">
+    <section className="py-32 bg-[#020617] relative overflow-hidden">
       {/* Background Lighting Effects */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#5b8def]/10 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#10b981]/10 rounded-full blur-[120px] translate-y-1/2 pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#5b8def]/5 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#10b981]/5 rounded-full blur-[120px] translate-y-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
@@ -46,35 +52,33 @@ export function Services() {
             <span className="text-[#f59e0b]">Provide Software.</span>
             <br />
             {'We Help You '}
-            <span className="text-[#22d3ee]">Make It Work.</span>
+            <span className="text-[#2DD4BF]">Make It Work.</span>
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl leading-relaxed">
+          <p className="text-slate-400 text-lg max-w-lg leading-relaxed">
             Forward deployed engineers partner with your team to implement governance faster, reduce risk, and ensure
             production-ready AI systems.
           </p>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32">
           {steps.map((step, index) => (
             <div
               key={index}
-              className="group relative flex flex-col bg-[#0f172a]/40 backdrop-blur-sm border border-white/5 rounded-[2rem] overflow-hidden transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-white/5"
+              className={`group relative flex flex-col bg-[#0f172a]/20 backdrop-blur-sm border ${step.borderColor} rounded-lg overflow-hidden transition-all duration-300`}
             >
               {/* Icon Chamber */}
-              <div className="relative h-56 flex items-center justify-center overflow-hidden">
-                <div className={`absolute inset-0 opacity-20 ${step.chamberBg}`} />
-                <div className="relative z-10 w-32 h-20 bg-[#1e293b]/80 border border-white/10 rounded-2xl flex items-center justify-center shadow-inner overflow-hidden">
-                  <div className={`absolute inset-0 blur-xl opacity-30 ${step.glowColor}`} />
-                  <step.icon className={`h-10 w-10 ${step.color} relative z-10`} />
+              <div className="relative h-48 flex items-center justify-center overflow-hidden px-8 pt-8">
+                <div className={`relative z-10 w-full h-full ${step.iconBg} rounded-xl flex items-center justify-center border border-white/5`}>
+                  <step.icon className={`h-12 w-12 ${step.color} relative z-10`} strokeWidth={1.5} />
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-10 pt-4">
-                <p className="text-base font-medium text-slate-500 mb-2">{step.number}</p>
-                <h3 className="text-2xl font-bold text-white mb-4">{step.title}</h3>
-                <p className="text-slate-400 leading-relaxed">{step.description}</p>
+              <div className="p-8 pt-6">
+                <p className="text-sm font-bold text-white mb-2">{step.number}</p>
+                <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{step.description}</p>
               </div>
             </div>
           ))}

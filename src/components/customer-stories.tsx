@@ -31,7 +31,7 @@ const testimonials = [
 
 export function CustomerStories() {
   return (
-    <section className="py-24 bg-[#0a0e17]">
+    <section className="py-24 bg-[#101323]">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="mb-12">
@@ -46,7 +46,7 @@ export function CustomerStories() {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="bg-[#0f1420] border border-border/50 rounded-xl overflow-hidden hover:border-border transition-colors"
+              className="bg-[#1a1f33] border border-border/50 rounded-xl overflow-hidden hover:border-border transition-colors"
             >
               {/* Image */}
               <div className="h-40 overflow-hidden">
