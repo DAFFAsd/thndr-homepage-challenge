@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Database, Cpu, Rocket, Bot, Check, X } from 'lucide-react'
+import { Database, Cpu, Rocket, Bot, Check, X, ArrowRight } from 'lucide-react'
 
 const governanceTabs = [
   {
@@ -181,48 +181,90 @@ export function GovernanceLayers() {
         </div>
 
         {/* Comparison Section */}
-        <div className="mb-16">
-          <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-center text-balance">
-            The Platform built for real-world AI operations
-          </h3>
-          <p className="text-muted-foreground text-center max-w-3xl mx-auto mb-12">
-            Unlike fragmented governance tools, Thndr AI gives every stakeholder full visibility, automated compliance,
-            and scalable governance without being locked into a single vendor ecosystem.
-          </p>
+        <div className="mt-32 relative">
+          {/* Section Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#22d3ee]/5 rounded-full blur-[120px] pointer-events-none" />
+
+          <div className="relative z-10 text-center mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+              The Platform built for real-world AI operations
+            </h2>
+            <p className="text-slate-400 text-lg max-w-3xl mx-auto leading-relaxed">
+              Unlike fragmented governance tools, Thndr AI gives every stakeholder full visibility, automated compliance,
+              and scalable governance without being locked into a single vendor ecosystem.
+            </p>
+          </div>
 
           {/* Comparison Table */}
-          <div className="bg-[#0a0e17] rounded-xl border border-border/50 overflow-hidden max-w-4xl mx-auto">
-            {/* Header */}
-            <div className="grid grid-cols-3 gap-4 px-6 py-4 border-b border-border/50">
-              <div className="text-sm font-medium text-muted-foreground">Feature</div>
-              <div className="text-sm font-medium text-[#22d3ee] text-center border-x border-border/30 px-4">Thndr AI</div>
-              <div className="text-sm font-medium text-muted-foreground text-center">Vendor-locked</div>
-            </div>
-
-            {/* Rows */}
-            {comparisonFeatures.map((item, index) => (
-              <div
-                key={index}
-                className={`grid grid-cols-3 gap-4 px-6 py-4 ${
-                  index < comparisonFeatures.length - 1 ? 'border-b border-border/30' : ''
-                }`}
-              >
-                <div className="text-sm text-muted-foreground">{item.feature}</div>
-                <div className="text-sm text-muted-foreground border-x border-border/30 px-4">
-                  <div className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-[#22d3ee] mt-0.5 flex-shrink-0" />
-                    <span>{item.thndr}</span>
+          <div className="relative max-w-5xl mx-auto">
+            {/* Scroll Container */}
+            <div className="overflow-x-auto pb-8 mask-fade-right">
+              <div className="relative min-w-[800px] bg-[#0f172a]/40 backdrop-blur-md rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl">
+                
+                {/* Highlight Frame for Thndr AI Column */}
+                <div className="absolute top-0 bottom-0 left-[36%] right-[33.5%] z-0 border border-[#22d3ee]/40 bg-[#22d3ee]/[0.03] shadow-[0_0_25px_rgba(34,211,238,0.1)] pointer-events-none" />
+                
+                {/* Table Content */}
+                <div className="relative z-10">
+                  {/* Header */}
+                  <div className="grid grid-cols-[1.2fr_1fr_1fr] border-b border-white/5">
+                    <div className="px-8 py-8 text-xs font-bold text-slate-500 uppercase tracking-[0.2em]">Feature</div>
+                    <div className="px-8 py-8 text-xl font-bold text-[#22d3ee] text-center flex flex-col items-center justify-center">
+                      Thndr AI
+                      <div className="w-12 h-1 bg-[#22d3ee] mt-2 rounded-full shadow-[0_0_10px_#22d3ee]" />
+                    </div>
+                    <div className="px-8 py-8 text-xs font-bold text-slate-500 uppercase tracking-[0.2em] text-center flex items-center justify-center">
+                      Vendor-locked
+                    </div>
                   </div>
-                </div>
-                <div className="flex justify-center">
-                  {item.vendorLocked ? (
-                    <Check className="h-4 w-4 text-[#22d3ee]" />
-                  ) : (
-                    <X className="h-4 w-4 text-muted-foreground" />
-                  )}
+
+                  {/* Rows */}
+                  {comparisonFeatures.map((item, index) => (
+                    <div
+                      key={index}
+                      className={`grid grid-cols-[1.2fr_1fr_1fr] transition-colors hover:bg-white/[0.01] ${
+                        index < comparisonFeatures.length - 1 ? 'border-b border-white/5' : ''
+                      }`}
+                    >
+                      <div className="px-8 py-8 text-base font-semibold text-slate-300 flex items-center">
+                        {item.feature}
+                      </div>
+                      <div className="px-8 py-8 flex flex-col justify-center">
+                        <div className="flex items-start gap-4">
+                          <div className="mt-1 w-6 h-6 rounded-full bg-[#22d3ee]/20 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(34,211,238,0.2)]">
+                            <Check className="h-3.5 w-3.5 text-[#22d3ee]" strokeWidth={4} />
+                          </div>
+                          <span className="text-sm text-slate-300 font-medium leading-relaxed">{item.thndr}</span>
+                        </div>
+                      </div>
+                      <div className="px-8 py-8 flex items-center justify-center">
+                        {item.vendorLocked ? (
+                          <div className="w-6 h-6 rounded-full bg-[#10b981]/20 flex items-center justify-center shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+                            <Check className="h-3.5 w-3.5 text-[#10b981]" strokeWidth={4} />
+                          </div>
+                        ) : (
+                          <div className="w-6 h-6 rounded-full bg-slate-800/50 flex items-center justify-center">
+                            <X className="h-3.5 w-3.5 text-slate-500" strokeWidth={4} />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
+            </div>
+            
+            {/* Table Bottom Decorative Glow */}
+            <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-[#22d3ee]/20 blur-[100px] rounded-full opacity-30 pointer-events-none" />
+
+            {/* Mobile Scroll Indicator Tip */}
+            <div className="md:hidden text-center mt-4 group">
+              <p className="text-slate-500 text-xs font-medium uppercase tracking-widest flex items-center justify-center gap-2">
+                <ArrowRight className="h-3 w-3 animate-pulse rotate-180" />
+                Scroll to compare
+                <ArrowRight className="h-3 w-3 animate-pulse" />
+              </p>
+            </div>
           </div>
         </div>
       </div>
