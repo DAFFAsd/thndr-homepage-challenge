@@ -22,21 +22,25 @@ export function Hero() {
   const carouselItems = [...companyLogos, ...companyLogos]
 
   return (
-    <section className="hero-section relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 overflow-hidden">
-      {/* Base */}
-      <div className="absolute inset-0 bg-[#0b1222]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_55%_35%,rgba(34,211,238,0.15)_0%,rgba(30,58,138,0.1)_45%,transparent_80%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_45%_40%,rgba(124,58,237,0.15)_0%,rgba(76,29,149,0.15)_45%,transparent_80%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0b1222]/60 to-[#0b1222]" />
-      <div className="hero-spotlight pointer-events-none absolute inset-0" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(15,23,42,0.5)_0%,transparent_45%)]" />
+    <section className="hero-section relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 overflow-hidden bg-[#020617]">
+      {/* Refined Spotlight Effect */}
+      <div className="absolute inset-0 pointer-events-none">
+        {/* Right side: Cyan/Greenish spotlight */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_65%_35%,rgba(45,212,191,0.18)_0%,rgba(30,58,138,0.08)_40%,transparent_80%)]" />
+        
+        {/* Left side: Light Purple spotlight */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_35%_35%,rgba(167,139,250,0.14)_0%,rgba(76,29,149,0.08)_40%,transparent_80%)]" />
+        
+        {/* Center blend boost */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.02)_0%,transparent_50%)]" />
+      </div>
 
       <div className="container relative z-10 mx-auto px-6 text-center">
-        <h1 className="font-bold leading-tight mb-6 text-balance">
-          <span className="block text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-[#a78bfa] via-[#5b8def] to-[#22d3ee] bg-clip-text text-transparent">
+        <h1 className="font-bold leading-tight mb-6 text-balance tracking-tight">
+          <span className="block text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-[#818cf8] via-[#5b8def] to-[#2dd4bf] bg-clip-text text-transparent">
             Automated AI governance.
           </span>
-          <span className="mt-2 block text-4xl md:text-6xl lg:text-7xl text-foreground">End-to-end.</span>
+          <span className="mt-2 block text-4xl md:text-6xl lg:text-7xl text-white">End-to-end.</span>
         </h1>
 
         <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
@@ -45,7 +49,7 @@ export function Hero() {
 
         <Button
           size="lg"
-          className="bg-gradient-to-r from-[#6366f1] via-[#5b8def] to-[#22d3ee] hover:from-[#5558e8] hover:via-[#4a7cde] hover:to-[#06b6d4] text-white px-8 py-6 text-base font-medium rounded-lg shadow-lg shadow-[#22d3ee]/20"
+          className="bg-gradient-to-r from-[#6366f1] to-[#22d3ee] hover:from-[#4f46e5] hover:to-[#0891b2] text-white px-8 py-6 text-base font-medium rounded-lg shadow-xl shadow-cyan-900/20 border border-white/10 transition-all duration-300 hover:scale-[1.02]"
         >
           Book a Demo
           <ArrowRight className="ml-2 h-4 w-4" />
