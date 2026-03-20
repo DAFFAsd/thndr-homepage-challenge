@@ -25,8 +25,8 @@ export function Hero() {
     <section className="hero-section relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 overflow-hidden">
       {/* Base */}
       <div className="absolute inset-0 bg-[#0b1222]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_100%_80%_at_100%_20%,rgba(34,211,238,0.15)_0%,rgba(30,58,138,0.1)_40%,transparent_80%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_0%_10%,rgba(76,29,149,0.25)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_55%_35%,rgba(34,211,238,0.15)_0%,rgba(30,58,138,0.1)_45%,transparent_80%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_45%_40%,rgba(124,58,237,0.15)_0%,rgba(76,29,149,0.15)_45%,transparent_80%)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0b1222]/60 to-[#0b1222]" />
       <div className="hero-spotlight pointer-events-none absolute inset-0" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(15,23,42,0.5)_0%,transparent_45%)]" />

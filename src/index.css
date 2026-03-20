@@ -114,9 +114,9 @@
 
 .hero-spotlight {
   background:
-    radial-gradient(ellipse 60% 50% at 75% 25%, rgba(34, 211, 238, 0.25) 0%, rgba(34, 211, 238, 0.12) 35%, rgba(11, 18, 34, 0) 70%),
-    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(91, 141, 239, 0.18) 0%, rgba(11, 18, 34, 0) 65%);
-  filter: blur(4px);
+    radial-gradient(ellipse 40% 40% at 55% 35%, rgba(34, 211, 238, 0.25) 0%, rgba(34, 211, 238, 0.1) 45%, rgba(11, 18, 34, 0) 80%),
+    radial-gradient(ellipse 40% 40% at 45% 40%, rgba(139, 92, 246, 0.2) 0%, rgba(76, 29, 149, 0.1) 45%, rgba(11, 18, 34, 0) 80%);
+  filter: blur(8px);
   animation: heroSpotlightPulse 10s ease-in-out infinite;
 }
 
