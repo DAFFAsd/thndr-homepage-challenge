@@ -39,6 +39,14 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.02)_0%,transparent_50%)]" />
       </div>
 
+      {/* Thin divider: low in hero but inset from viewport edge (bottom-0 clips / hides on many screens) */}
+      <div
+        className="pointer-events-none absolute bottom-10 left-0 right-0 z-[8] flex justify-center max-md:bottom-8"
+        aria-hidden
+      >
+        <div className="hero-divider" />
+      </div>
+
       <div className="container relative z-10 mx-auto px-6 text-center">
         <h1 className="font-bold mb-4 text-balance tracking-tight">
           <span className="block text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-[#818cf8] via-[#5b8def] to-[#2dd4bf] bg-clip-text text-transparent leading-[1.15] pb-[0.08em]">
@@ -89,7 +97,6 @@ export function Hero() {
               )}
             </div>
           </div>
-          <div className="logo-carousel-divider" aria-hidden />
         </div>
       </div>
     </section>
