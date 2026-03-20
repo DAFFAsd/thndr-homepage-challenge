@@ -125,26 +125,20 @@
   overflow: hidden;
   width: min(860px, 92vw);
   margin-inline: auto;
-}
-
-.logo-carousel-mask::before,
-.logo-carousel-mask::after {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  width: 120px;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.logo-carousel-mask::before {
-  inset-inline-start: 0;
-  background: linear-gradient(to right, rgba(2, 6, 23, 1), rgba(2, 6, 23, 0));
-}
-
-.logo-carousel-mask::after {
-  inset-inline-end: 0;
-  background: linear-gradient(to left, rgba(2, 6, 23, 1), rgba(2, 6, 23, 0));
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
 }
 
 .logo-carousel-track {
