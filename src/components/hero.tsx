@@ -25,11 +25,15 @@ export function Hero() {
     <section className="hero-section relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 overflow-x-hidden bg-[#020617]">
       {/* Refined Spotlight Effect */}
       <div className="absolute inset-0 pointer-events-none">
+        {/* Top-left: soft purple wash (primary ambient tint) */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_65%_at_0%_0%,rgba(139,92,246,0.26)_0%,rgba(91,33,182,0.14)_32%,rgba(30,27,75,0.06)_52%,transparent_72%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(155deg,rgba(76,29,149,0.18)_0%,rgba(15,23,42,0)_48%)]" />
+
         {/* Right side: Cyan/Greenish spotlight */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_65%_35%,rgba(45,212,191,0.18)_0%,rgba(30,58,138,0.08)_40%,transparent_80%)]" />
-        
-        {/* Left side: Light Purple spotlight */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_35%_35%,rgba(167,139,250,0.14)_0%,rgba(76,29,149,0.08)_40%,transparent_80%)]" />
+
+        {/* Mid-left: violet (blends with top-left) */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_35%_35%,rgba(167,139,250,0.12)_0%,rgba(76,29,149,0.06)_40%,transparent_80%)]" />
         
         {/* Center blend boost */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.02)_0%,transparent_50%)]" />
