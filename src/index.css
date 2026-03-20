@@ -86,3 +86,97 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+@keyframes heroSpotlightPulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(0, -6px, 0) scale(1.04);
+  }
+}
+
+@keyframes logoCarouselScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-spotlight {
+  background:
+    radial-gradient(ellipse 56% 48% at 50% 38%, rgba(34, 211, 238, 0.2) 0%, rgba(34, 211, 238, 0.1) 28%, rgba(7, 11, 20, 0) 62%),
+    radial-gradient(ellipse 70% 50% at 50% 32%, rgba(91, 141, 239, 0.12) 0%, rgba(7, 11, 20, 0) 60%);
+  filter: blur(2px);
+  animation: heroSpotlightPulse 8s ease-in-out infinite;
+}
+
+.logo-carousel-mask {
+  position: relative;
+  overflow: hidden;
+  width: min(860px, 92vw);
+  margin-inline: auto;
+}
+
+.logo-carousel-mask::before,
+.logo-carousel-mask::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 120px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.logo-carousel-mask::before {
+  inset-inline-start: 0;
+  background: linear-gradient(to right, rgba(7, 11, 20, 1), rgba(7, 11, 20, 0));
+}
+
+.logo-carousel-mask::after {
+  inset-inline-end: 0;
+  background: linear-gradient(to left, rgba(7, 11, 20, 1), rgba(7, 11, 20, 0));
+}
+
+.logo-carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  width: max-content;
+  animation: logoCarouselScroll 24s linear infinite;
+}
+
+.logo-carousel-mask:hover .logo-carousel-track {
+  animation-play-state: paused;
+}
+
+.logo-carousel-item {
+  flex-shrink: 0;
+  opacity: 0.76;
+  filter: brightness(1.1);
+  transition: opacity 180ms ease;
+}
+
+.logo-carousel-item:hover {
+  opacity: 1;
+}
+
+.hero-bottom-line {
+  background: linear-gradient(
+    to right,
+    rgba(148, 163, 184, 0) 0%,
+    rgba(148, 163, 184, 0.28) 20%,
+    rgba(148, 163, 184, 0.45) 50%,
+    rgba(148, 163, 184, 0.28) 80%,
+    rgba(148, 163, 184, 0) 100%
+  );
+}
