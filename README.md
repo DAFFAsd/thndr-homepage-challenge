@@ -1,54 +1,69 @@
-# Thndr AI — Homepage
+<div align="center">
 
-A production-style implementation of the Thndr AI homepage, built with React, TypeScript, and Vite. Fully containerized and runnable with a single `docker-compose up` command.
+# ⚡ Thndr AI — Homepage
+
+A production-style implementation of the **Thndr AI** homepage.  
+Fully containerized and runnable with a single command.
+
+<br />
+
+[![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)](https://nginx.org/)
+
+</div>
 
 ---
 
 ## Tech Stack
 
-- **React 19** + **TypeScript** — component framework
-- **Vite** — build tooling (chosen over Next.js; see Architecture Decisions)
-- **Tailwind CSS v4** — utility-first styling
-- **CVA + clsx + tailwind-merge** — variant-based component API
-- **Lucide React** — icon set
-- **Nginx** — static file serving in production container
+| Category | Technology | Purpose |
+|---|---|---|
+| **Framework** | React 19 + TypeScript | Component model & type safety |
+| **Build Tool** | Vite | Fast HMR & optimized static builds |
+| **Styling** | Tailwind CSS v4 | Utility-first styling |
+| **Component API** | CVA + clsx + tailwind-merge | Variant-based props without boolean proliferation |
+| **Icons** | Lucide React | Consistent icon set |
+| **Routing** | React Router DOM | Client-side page routing |
+| **Server** | Nginx | Static file serving in production |
 
 ---
 
 ## Quick Start
 
-### Option 1: Docker (recommended)
+### Option 1 — Docker (recommended)
 
-Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+> Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 ```bash
 docker-compose up --build
 ```
 
-or 
+Or in detached mode:
 
 ```bash
-docker compose up -d      
+docker compose up -d
 ```
 
-App is available at [http://localhost:3000](http://localhost:3000).
-
-To stop:
+Open **http://localhost:3000** — then to stop:
 
 ```bash
 docker-compose down
 ```
 
-### Option 2: Local Development
+### Option 2 — Local Development
 
-Requires Node.js 18+.
+> Requires Node.js 18+
 
 ```bash
 npm install
 npm run dev
 ```
 
-App is available at [http://localhost:5173](http://localhost:5173).
+Open **http://localhost:5173**
 
 ### Build for Production
 
@@ -63,13 +78,13 @@ npm run preview
 
 ```
 src/
-├── components/                     # Shared across all pages
+├── components/                     # Shared UI primitives
 │   ├── ui/
 │   │   └── button.tsx              # Reusable Button with CVA variants
 │   └── coming-soon.tsx             # Shared placeholder for unbuilt pages
 ├── pages/
-│   ├── homepage/                   # Home page — fully implemented
-│   │   ├── header.tsx              # Persistent site header (Link + active state)
+│   ├── homepage/                   # ✅ Fully implemented
+│   │   ├── header.tsx              # Persistent site header (links + active state)
 │   │   ├── footer.tsx              # Persistent site footer
 │   │   ├── hero.tsx
 │   │   ├── challenges.tsx
@@ -79,45 +94,58 @@ src/
 │   │   ├── customer-stories.tsx
 │   │   ├── services.tsx
 │   │   └── index.tsx               # Assembles all home sections
-│   ├── product/index.tsx           # Placeholder → /product
-│   ├── solution/index.tsx          # Placeholder → /solution
-│   ├── resources/index.tsx         # Placeholder → /resources
-│   ├── sign-in/index.tsx           # Placeholder → /sign-in
-│   └── sign-up/index.tsx           # Placeholder → /sign-up
+│   ├── product/index.tsx           # 🚧 Placeholder → /product
+│   ├── solution/index.tsx          # 🚧 Placeholder → /solution
+│   ├── resources/index.tsx         # 🚧 Placeholder → /resources
+│   ├── sign-in/index.tsx           # 🚧 Placeholder → /sign-in
+│   └── sign-up/index.tsx           # 🚧 Placeholder → /sign-up
 ├── lib/
 │   └── utils.ts                    # cn() helper (clsx + tailwind-merge)
 ├── App.tsx                         # BrowserRouter + Routes + shared layout
 └── index.css
 ```
 
-**Adding a new page is a single addition:** create `src/pages/<name>/index.tsx`, export your page component, and add a `<Route>` in `App.tsx`. Non-implemented routes automatically show the `<ComingSoon>` placeholder.
-
-One component per file. All static data (arrays, config objects) is hoisted to module level to avoid allocations on every render.
+> **Adding a new page is a single operation:** create `src/pages/<name>/index.tsx`, export your page component, and add one `<Route>` in `App.tsx`. Non-implemented routes automatically show the `<ComingSoon>` placeholder.
 
 ---
 
 ## Architecture Decisions
 
-**Vite instead of Next.js**
+<details>
+<summary><strong>Vite instead of Next.js</strong></summary>
+<br />
 The assignment is a homepage — no server-side data fetching and no API layer needed. Next.js would introduce SSR/RSC complexity for no practical benefit here. Vite gives fast HMR, minimal config, and an optimized static build that is straightforwardly served by Nginx.
+</details>
 
-**Page-based routing with `react-router-dom`**
-The project is structured around a `src/pages/` directory where each route lives in its own folder (`homepage/`, `product/`, `solution/`, etc.). The `Header` and `Footer` are rendered once in `App.tsx` as persistent layout — all routes share them. Unimplemented routes render a shared `<ComingSoon>` component automatically. Adding a new page means creating one folder with an `index.tsx` and one `<Route>` entry — no other files need to change.
+<details>
+<summary><strong>Page-based routing with <code>react-router-dom</code></strong></summary>
+<br />
+Each route lives in its own folder under <code>src/pages/</code>. The <code>Header</code> and <code>Footer</code> are rendered once in <code>App.tsx</code> as a persistent layout — all routes share them. Unimplemented routes render a shared <code>&lt;ComingSoon&gt;</code> component automatically. Adding a new page means creating one folder with an <code>index.tsx</code> and one <code>&lt;Route&gt;</code> entry — no other files need to change.
+</details>
 
-**Tailwind CSS + CVA**
-Tailwind accelerates UI implementation and keeps styles co-located with components. CVA (`class-variance-authority`) is used for the Button component to define explicit variants without boolean prop proliferation — aligned with the Vercel composition patterns guideline.
+<details>
+<summary><strong>Tailwind CSS + CVA</strong></summary>
+<br />
+Tailwind accelerates UI implementation and keeps styles co-located with components. CVA (<code>class-variance-authority</code>) is used for the Button component to define explicit variants without boolean prop proliferation — aligned with the Vercel composition patterns guideline.
+</details>
 
-**No backend / mock API**
+<details>
+<summary><strong>No backend / mock API</strong></summary>
+<br />
 The homepage is entirely static content. A backend would add operational overhead without demonstrating anything meaningful for this scope. The Docker setup serves the compiled static assets directly via Nginx, which is the appropriate production pattern for a static marketing page.
+</details>
 
-**Component data separation**
+<details>
+<summary><strong>Component data separation</strong></summary>
+<br />
 All list data (challenge cards, governance tabs, footer links, company logos, testimonials) is defined as typed constant arrays at module scope, keeping render functions clean and the data easy to update independently.
+</details>
 
 ---
 
 ## Assumptions
 
-These are design decisions made where the reference was ambiguous or assets were not provided:
+Where the reference design was ambiguous or assets were missing, the following decisions were made:
 
 - **Company logos** — not supplied in the design assets. Logos were sourced online and edited in Photopea to match the style and background of the design reference.
 - **Video section** — the Intro section shows a video thumbnail with a play button but no video URL was provided. The play button is implemented as an accessible interactive element (keyboard + click) ready to be wired to a modal or video player.
@@ -131,23 +159,27 @@ These are design decisions made where the reference was ambiguous or assets were
 
 ## Tradeoffs
 
-- **No animations library** — all motion (carousel, spotlights, pulse) is implemented in CSS to avoid bundle weight. A library like Framer Motion would add ~50 KB for diminishing returns on a static page.
-- **Placeholder pages** — nav links (`/product`, `/solution`, `/resources`, `/sign-in`, `/sign-up`) are real routes that render a `<ComingSoon>` page. Footer sub-links remain `href="#"` until those sections are built out.
-- **Testimonial images from Unsplash** — used for layout fidelity; real customer images would replace these.
-- **No i18n** — out of scope for this assignment.
-- **No test suite** — not required by the challenge. Next step would be Vitest + Testing Library for components and Playwright for end-to-end flows.
+| Decision | Rationale |
+|---|---|
+| No animations library | All motion (carousel, spotlights, pulse) is pure CSS to avoid bundle weight. Framer Motion would add ~50 KB for diminishing returns on a static page. |
+| Placeholder nav pages | `/product`, `/solution`, etc. are real routes rendering `<ComingSoon>` — footer sub-links remain `href="#"` until those sections are built. |
+| Unsplash testimonial images | Used for layout fidelity; real customer images would replace these in production. |
+| No i18n | Out of scope for this assignment. |
+| No test suite | Not required by the challenge. Next step: Vitest + Testing Library for components, Playwright for end-to-end flows. |
 
 ---
 
 ## AI Tools Used
 
-**V0 (Vercel)** — Used to translate design reference sections into initial TSX markup. Each section of the design was cropped and submitted separately to improve accuracy.
+**[V0 (Vercel)](https://v0.dev/)** — Used to translate design reference sections into initial TSX markup. Each section of the design was cropped and submitted separately to improve accuracy.
 
-**Cursor / Antigravity** — Used for implementation, iteration, and lint-driven fixes. The AI was given explicit rules guardrails:
+**[Cursor](https://cursor.com/)** — Used for implementation, iteration, and lint-driven fixes. The AI was given explicit rule guardrails:
 
-- `vercel-react-best-practices` — performance patterns (no barrel imports, lazy loading, hoisted static data)
-- `vercel-composition-patterns` — no boolean prop proliferation, explicit variants, no forwardRef
-- `web-design-guidelines` — semantic HTML, ARIA attributes, OG meta tags
+| Rule | Scope |
+|---|---|
+| `vercel-react-best-practices` | Performance patterns: no barrel imports, lazy loading, hoisted static data |
+| `vercel-composition-patterns` | No boolean prop proliferation, explicit variants, no `forwardRef` |
+| `web-design-guidelines` | Semantic HTML, ARIA attributes, OG meta tags |
 
 All AI-generated output was reviewed, linted (`npm run lint`), and visually inspected against the design reference before acceptance. Manual additions included the spotlight effect, logo carousel animation, and responsive QA passes.
 
