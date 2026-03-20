@@ -10,7 +10,7 @@ import { Footer } from '@/components/footer'
 
 function App() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background overflow-x-hidden w-full">
       <Header />
       <Hero />
       <Challenges />
