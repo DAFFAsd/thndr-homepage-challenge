@@ -25,6 +25,8 @@ const legalLinks = [
   { label: 'Cookies', href: '#' },
 ]
 
+import { Link } from 'react-router-dom'
+
 export function Footer() {
   return (
     <footer className="bg-[#101323] border-t border-border/50 py-16">
@@ -32,7 +34,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
           {/* Logo and Tagline */}
           <div className="md:col-span-2">
-            <a href="/" className="inline-flex items-center mb-4 py-1">
+            <Link to="/" className="inline-flex items-center mb-4 py-1">
               <img
                 src="/thndr_logo.png"
                 alt="Thndr logo"
@@ -40,7 +42,7 @@ export function Footer() {
                 height={36}
                 className="h-9 w-auto max-w-full object-contain object-left"
               />
-            </a>
+            </Link>
             <p className="text-sm text-muted-foreground max-w-xs">AI Governance Automation for modern enterprises</p>
           </div>
 

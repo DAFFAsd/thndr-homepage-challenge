@@ -57,23 +57,34 @@ npm run preview
 
 ```
 src/
-├── components/
+├── components/                     # Shared across all pages
 │   ├── ui/
-│   │   └── button.tsx          # Reusable Button with CVA variants
-│   ├── header.tsx
-│   ├── hero.tsx
-│   ├── challenges.tsx
-│   ├── intro.tsx
-│   ├── foundation.tsx
-│   ├── governance-layers.tsx
-│   ├── customer-stories.tsx
-│   ├── services.tsx
-│   └── footer.tsx
+│   │   └── button.tsx              # Reusable Button with CVA variants
+│   └── coming-soon.tsx             # Shared placeholder for unbuilt pages
+├── pages/
+│   ├── homepage/                   # Home page — fully implemented
+│   │   ├── header.tsx              # Persistent site header (Link + active state)
+│   │   ├── footer.tsx              # Persistent site footer
+│   │   ├── hero.tsx
+│   │   ├── challenges.tsx
+│   │   ├── intro.tsx
+│   │   ├── foundation.tsx
+│   │   ├── governance-layers.tsx
+│   │   ├── customer-stories.tsx
+│   │   ├── services.tsx
+│   │   └── index.tsx               # Assembles all home sections
+│   ├── product/index.tsx           # Placeholder → /product
+│   ├── solution/index.tsx          # Placeholder → /solution
+│   ├── resources/index.tsx         # Placeholder → /resources
+│   ├── sign-in/index.tsx           # Placeholder → /sign-in
+│   └── sign-up/index.tsx           # Placeholder → /sign-up
 ├── lib/
-│   └── utils.ts                # cn() helper (clsx + tailwind-merge)
-├── App.tsx
+│   └── utils.ts                    # cn() helper (clsx + tailwind-merge)
+├── App.tsx                         # BrowserRouter + Routes + shared layout
 └── index.css
 ```
+
+**Adding a new page is a single addition:** create `src/pages/<name>/index.tsx`, export your page component, and add a `<Route>` in `App.tsx`. Non-implemented routes automatically show the `<ComingSoon>` placeholder.
 
 One component per file. All static data (arrays, config objects) is hoisted to module level to avoid allocations on every render.
 
@@ -82,7 +93,10 @@ One component per file. All static data (arrays, config objects) is hoisted to m
 ## Architecture Decisions
 
 **Vite instead of Next.js**
-The assignment is a homepage — no server-side data fetching, no routing, no API layer. Next.js would introduce SSR/RSC complexity for no practical benefit here. Vite gives fast HMR, minimal config, and an optimized static build that is straightforwardly served by Nginx.
+The assignment is a homepage — no server-side data fetching and no API layer needed. Next.js would introduce SSR/RSC complexity for no practical benefit here. Vite gives fast HMR, minimal config, and an optimized static build that is straightforwardly served by Nginx.
+
+**Page-based routing with `react-router-dom`**
+The project is structured around a `src/pages/` directory where each route lives in its own folder (`homepage/`, `product/`, `solution/`, etc.). The `Header` and `Footer` are rendered once in `App.tsx` as persistent layout — all routes share them. Unimplemented routes render a shared `<ComingSoon>` component automatically. Adding a new page means creating one folder with an `index.tsx` and one `<Route>` entry — no other files need to change.
 
 **Tailwind CSS + CVA**
 Tailwind accelerates UI implementation and keeps styles co-located with components. CVA (`class-variance-authority`) is used for the Button component to define explicit variants without boolean prop proliferation — aligned with the Vercel composition patterns guideline.
@@ -98,7 +112,7 @@ All list data (challenge cards, governance tabs, footer links, company logos, te
 ## Tradeoffs
 
 - **No animations library** — all motion (carousel, spotlights, pulse) is implemented in CSS to avoid bundle weight. A library like Framer Motion would add ~50 KB for diminishing returns on a static page.
-- **Placeholder links** — nav and footer links use `href="#"` since no routing or separate pages exist in scope.
+- **Placeholder pages** — nav links (`/product`, `/solution`, `/resources`, `/sign-in`, `/sign-up`) are real routes that render a `<ComingSoon>` page. Footer sub-links remain `href="#"` until those sections are built out.
 - **Testimonial images from Unsplash** — used for layout fidelity; real customer images would replace these.
 - **No i18n** — out of scope for this assignment.
 

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const testimonials = [
   {
     quote: 'Thndr AI helped us achieve compliance 3x faster while maintaining full visibility.',
@@ -29,6 +31,28 @@ const testimonials = [
   },
 ]
 
+function TestimonialImage({ src, alt }: { src: string; alt: string }) {
+  const [errored, setErrored] = useState(false)
+
+  if (errored) {
+    return (
+      <div className="w-full h-full bg-gradient-to-br from-[#1a2a4a] to-[#0f1420] flex items-center justify-center">
+        <span className="text-xs text-muted-foreground/50 select-none">No image</span>
+      </div>
+    )
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className="w-full h-full object-cover"
+      onError={() => setErrored(true)}
+    />
+  )
+}
+
 export function CustomerStories() {
   return (
     <section className="py-24 bg-[#101323]">
@@ -50,10 +74,9 @@ export function CustomerStories() {
             >
               {/* Image */}
               <div className="h-40 overflow-hidden">
-                <img
+                <TestimonialImage
                   src={testimonial.image}
                   alt={`${testimonial.company} team`}
-                  className="w-full h-full object-cover"
                 />
               </div>
 
