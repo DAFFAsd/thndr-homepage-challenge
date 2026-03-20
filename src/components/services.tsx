@@ -33,7 +33,7 @@ const steps = [
 
 export function Services() {
   return (
-    <section className="py-32 bg-[#0a0e17] relative overflow-hidden">
+    <section className="py-32 bg-[#0b1222] relative overflow-hidden">
       {/* Background Lighting Effects */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#5b8def]/10 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#10b981]/10 rounded-full blur-[120px] translate-y-1/2 pointer-events-none" />
@@ -83,7 +83,7 @@ export function Services() {
         {/* CTA Section */}
         <div className="relative rounded-[2.5rem] overflow-hidden border border-white/5 group">
           {/* Background and Patterns */}
-          <div className="absolute inset-0 bg-[#0a0e17]">
+          <div className="absolute inset-0 bg-[#0b1222]">
             {/* Dense Dot pattern */}
             <div
               className="absolute inset-0 opacity-[0.4]"

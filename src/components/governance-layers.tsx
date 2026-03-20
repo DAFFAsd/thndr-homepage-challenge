@@ -104,7 +104,7 @@ export function GovernanceLayers() {
   const content = governanceContent[activeTab as keyof typeof governanceContent]
 
   return (
-    <section className="py-24 bg-[#0f1420]">
+    <section className="py-24 bg-[#0b1222]">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="mb-16">
@@ -162,7 +162,7 @@ export function GovernanceLayers() {
           </div>
 
           {/* Content Panel */}
-          <div className="bg-[#0a0e17] rounded-xl p-6 border border-border/50">
+          <div className="bg-[#0b1222] rounded-xl p-6 border border-border/50">
             <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#22d3ee] to-[#5b8def] flex items-center justify-center mb-4">
               <Database className="h-5 w-5 text-white" />
             </div>
@@ -196,10 +196,10 @@ export function GovernanceLayers() {
           </div>
 
           {/* Comparison Table */}
-          <div className="relative max-w-5xl mx-auto">
+          <div className="relative max-w-5xl mx-auto px-4 md:px-0">
             {/* Scroll Container */}
             <div className="overflow-x-auto pb-8 mask-fade-right">
-              <div className="relative min-w-[800px] bg-[#0f172a]/40 backdrop-blur-md rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl">
+              <div className="relative min-w-[800px] bg-[#0b1222]/40 backdrop-blur-md rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl">
                 
                 {/* Highlight Frame for Thndr AI Column */}
                 <div className="absolute top-0 bottom-0 left-[36%] right-[33.5%] z-0 border border-[#22d3ee]/40 bg-[#22d3ee]/[0.03] shadow-[0_0_25px_rgba(34,211,238,0.1)] pointer-events-none" />

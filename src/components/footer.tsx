@@ -27,7 +27,7 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#0a0e17] border-t border-border/50 py-16">
+    <footer className="bg-[#101323] border-t border-border/50 py-16">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
           {/* Logo and Tagline */}
