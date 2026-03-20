@@ -22,7 +22,7 @@ export function Hero() {
   const carouselItems = [...companyLogos, ...companyLogos]
 
   return (
-    <section className="hero-section relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 overflow-hidden bg-[#020617]">
+    <section className="hero-section relative min-h-screen flex flex-col items-center justify-center pt-20 pb-16 overflow-x-hidden bg-[#020617]">
       {/* Refined Spotlight Effect */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Right side: Cyan/Greenish spotlight */}
@@ -36,11 +36,13 @@ export function Hero() {
       </div>
 
       <div className="container relative z-10 mx-auto px-6 text-center">
-        <h1 className="font-bold leading-tight mb-6 text-balance tracking-tight">
-          <span className="block text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-[#818cf8] via-[#5b8def] to-[#2dd4bf] bg-clip-text text-transparent">
+        <h1 className="font-bold mb-4 text-balance tracking-tight">
+          <span className="block text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-[#818cf8] via-[#5b8def] to-[#2dd4bf] bg-clip-text text-transparent leading-[1.15] pb-[0.08em]">
             Automated AI governance.
           </span>
-          <span className="mt-2 block text-4xl md:text-6xl lg:text-7xl text-white">End-to-end.</span>
+          <span className="mt-1 block text-4xl md:text-6xl lg:text-7xl text-white leading-tight">
+            End-to-end.
+          </span>
         </h1>
 
         <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
@@ -55,8 +57,8 @@ export function Hero() {
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
 
-        <div className="mt-16 md:mt-24">
-          <p className="text-sm text-muted-foreground/90 mb-8">Trusted by AI-Driven Teams</p>
+        <div className="mt-10 md:mt-14">
+          <p className="text-sm text-muted-foreground/90 mb-5">Trusted by AI-Driven Teams</p>
           <div className="logo-carousel-mask">
             <div className="logo-carousel-track">
               {carouselItems.map((logo, index) =>
@@ -83,10 +85,9 @@ export function Hero() {
               )}
             </div>
           </div>
+          <div className="logo-carousel-divider" aria-hidden />
         </div>
       </div>
-
-      <div className="hero-bottom-line absolute bottom-0 left-0 right-0 h-px" />
     </section>
   )
 }
