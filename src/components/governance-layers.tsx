@@ -102,6 +102,8 @@ const comparisonFeatures = [
 export function GovernanceLayers() {
   const [activeTab, setActiveTab] = useState('data')
   const content = governanceContent[activeTab as keyof typeof governanceContent]
+  const activeTabMeta = governanceTabs.find((t) => t.id === activeTab)!
+  const ActiveIcon = activeTabMeta.icon
 
   return (
     <section className="py-24 bg-[#0b1222]">
@@ -146,7 +148,7 @@ export function GovernanceLayers() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#1a2a4a] to-[#0f1420]" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-[#22d3ee]/20 to-[#5b8def]/20 border border-[#22d3ee]/30 flex items-center justify-center">
-                  <Database className="h-10 w-10 text-[#22d3ee]" />
+                  <ActiveIcon className="h-10 w-10 text-[#22d3ee]" />
                 </div>
               </div>
               {/* Grid pattern */}
@@ -164,7 +166,7 @@ export function GovernanceLayers() {
           {/* Content Panel */}
           <div className="bg-[#0b1222] rounded-xl p-6 border border-border/50">
             <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#22d3ee] to-[#5b8def] flex items-center justify-center mb-4">
-              <Database className="h-5 w-5 text-white" />
+              <ActiveIcon className="h-5 w-5 text-white" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-1">{content.title}</h3>
             <p className="text-[#22d3ee] text-sm mb-4">{content.subtitle}</p>

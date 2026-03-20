@@ -70,6 +70,7 @@ export function Header() {
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? (
                 <X className="h-6 w-6" />

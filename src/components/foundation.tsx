@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Plug, ShieldCheck, Zap, Rocket, Brain, Database, Activity, Globe } from 'lucide-react'
+import { ArrowRight, Plug, ShieldCheck, Zap, Rocket, Brain, Database } from 'lucide-react'
 
 const pillars = [
   {
